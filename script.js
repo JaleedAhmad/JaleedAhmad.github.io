@@ -128,16 +128,16 @@ if (ctx) {
             }
             ctx.beginPath();
             ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 210, 255, 0.5)';
+            ctx.fillStyle = 'rgba(201, 182, 228, 0.5)';
             ctx.fill();
         }
         // Test each pair once; reject distant pairs before taking a square root.
         for (let i = 0; i < particles.length; i++) {
             for (let j = i + 1; j < particles.length; j++) {
-                connect(particles[i], particles[j], connectionRadius, '0, 210, 255', 0.3);
+                connect(particles[i], particles[j], connectionRadius, '201, 182, 228', 0.28);
             }
             if (mouse.x !== null && !motionPreference.matches) {
-                connect(particles[i], mouse, mouse.radius, '0, 255, 159', 0.5);
+                connect(particles[i], mouse, mouse.radius, '226, 194, 122', 0.45);
             }
         }
     }

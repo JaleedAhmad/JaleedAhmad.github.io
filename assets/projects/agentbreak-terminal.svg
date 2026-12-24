@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="AgentBreak terminal scan of a sample agent workflow">
+  <rect width="1200" height="675" fill="#16121f"/>
+  <rect x="48" y="48" width="1104" height="579" rx="18" fill="#1c1824" stroke="#3a3348"/>
+  <circle cx="84" cy="84" r="8" fill="#e2c27a"/>
+  <circle cx="112" cy="84" r="8" fill="#c9b6e4"/>
+  <circle cx="140" cy="84" r="8" fill="#8fbfa8"/>
+  <text x="168" y="90" fill="#b7b0c4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">agentbreak scan --schema examples/email_agent.yaml</text>
+  <text x="84" y="160" fill="#c9b6e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">workflow  email_agent</text>
+  <text x="84" y="210" fill="#f6f1ea" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">nodes 6   edges 5   sources 4   sinks 2</text>
+  <text x="84" y="270" fill="#e2c27a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">HIGH   untrusted inbox → send_mail</text>
+  <text x="84" y="314" fill="#e2c27a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">HIGH   attachment text → forward_thread</text>
+  <text x="84" y="358" fill="#c9b6e4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">MED    web snippet → write_file</text>
+  <text x="84" y="430" fill="#b7b0c4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">reports  jsonl · html · markdown</text>
+  <text x="84" y="478" fill="#8fbfa8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">mode     mock simulation · offline</text>
+  <rect x="84" y="520" width="220" height="48" rx="8" fill="#c9b6e4"/>
+  <text x="112" y="551" fill="#1a1420" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">scan complete</text>
+</svg>
