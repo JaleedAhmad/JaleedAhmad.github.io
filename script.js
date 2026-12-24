@@ -72,17 +72,14 @@ if (menuButton && navLinks) {
     setMenu(false);
 }
 
-// A bounded particle field preserves the neural aesthetic on large displays.
-const canvas = document.getElementById('neural-canvas');
+// A quiet oscilloscope trace sits behind the bench instead of a particle field.
+const canvas = document.getElementById('scope-canvas');
 const ctx = canvas?.getContext('2d');
 if (ctx) {
     let width = 0;
     let height = 0;
-    let particles = [];
     let frameId = null;
-    let previousTime = null;
-    const mouse = { x: null, y: null, radius: 150 };
-    const connectionRadius = 100;
+    let phase = 0;
 
     function resizeCanvas() {
         width = window.innerWidth;
@@ -91,87 +88,43 @@ if (ctx) {
         canvas.width = Math.round(width * scale);
         canvas.height = Math.round(height * scale);
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        const count = Math.min(100, Math.ceil(width * height / 12000));
-        particles = Array.from({ length: count }, () => ({
-            x: Math.random() * width, y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7,
-            radius: Math.random() * 1.5 + 0.5
-        }));
-        draw(0);
+        draw();
     }
 
-    function connect(a, b, radius, color, opacity) {
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const distanceSquared = dx * dx + dy * dy;
-        if (distanceSquared >= radius * radius) return;
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const mid = height * 0.72;
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(${color}, ${opacity * (1 - Math.sqrt(distanceSquared) / radius)})`;
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(232, 168, 74, 0.28)';
+        for (let x = 0; x <= width; x += 4) {
+            const y = mid
+                + Math.sin((x + phase) * 0.012) * 18
+                + Math.sin((x + phase) * 0.031) * 7;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
         ctx.stroke();
     }
 
-    function draw(step) {
-        ctx.clearRect(0, 0, width, height);
-        ctx.lineWidth = 0.5;
-        for (const particle of particles) {
-            particle.x += particle.vx * step;
-            particle.y += particle.vy * step;
-            if (particle.x < 0 || particle.x > width) {
-                particle.x = Math.max(0, Math.min(width, particle.x));
-                particle.vx *= -1;
-            }
-            if (particle.y < 0 || particle.y > height) {
-                particle.y = Math.max(0, Math.min(height, particle.y));
-                particle.vy *= -1;
-            }
-            ctx.beginPath();
-            ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(201, 182, 228, 0.5)';
-            ctx.fill();
-        }
-        // Test each pair once; reject distant pairs before taking a square root.
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                connect(particles[i], particles[j], connectionRadius, '201, 182, 228', 0.28);
-            }
-            if (mouse.x !== null && !motionPreference.matches) {
-                connect(particles[i], mouse, mouse.radius, '226, 194, 122', 0.45);
-            }
-        }
-    }
-
-    function animate(time) {
+    function animate() {
         if (document.hidden || motionPreference.matches) {
             frameId = null;
-            previousTime = null;
             return;
         }
-        if (previousTime === null || time - previousTime >= 1000 / 30) {
-            const step = previousTime === null ? 0 : Math.min((time - previousTime) / (1000 / 60), 3);
-            draw(step);
-            previousTime = time;
-        }
+        phase += 1.4;
+        draw();
         frameId = requestAnimationFrame(animate);
     }
+
     function syncAnimation() {
         if (frameId !== null) cancelAnimationFrame(frameId);
         frameId = null;
-        previousTime = null;
-        if (!document.hidden) {
-            if (motionPreference.matches) draw(0);
-            else frameId = requestAnimationFrame(animate);
-        }
+        draw();
+        if (!document.hidden && !motionPreference.matches) frameId = requestAnimationFrame(animate);
     }
+
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('pointermove', event => {
-        if (event.pointerType === 'mouse') { mouse.x = event.clientX; mouse.y = event.clientY; }
-    }, { passive: true });
-    window.addEventListener('pointerout', event => {
-        if (!event.relatedTarget) { mouse.x = null; mouse.y = null; }
-    });
-    window.addEventListener('blur', () => { mouse.x = null; mouse.y = null; });
     document.addEventListener('visibilitychange', syncAnimation);
     motionPreference.addEventListener('change', syncAnimation);
     resizeCanvas();
