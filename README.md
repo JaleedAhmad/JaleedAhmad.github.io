@@ -12,7 +12,7 @@ Faisalabad, Pakistan
 
 I’m an AI/ML Engineer with a BS in Electrical Engineering from Namal University. My work spans Generative AI, computer vision, machine learning, and embedded systems, connecting models with applications, data processing, hardware, and infrastructure.
 
-At T8 Launchpad, I work with RAG pipelines, Linux-based application environments, Docker, and deployment workflows. My projects range from document assistants and image-analysis applications to sensor-based recognition and Raspberry Pi monitoring.
+I build automation workflows at [FlowVeo](https://flowveo.com/) and, at T8 Launchpad, work with RAG pipelines, Linux-based application environments, Docker, and deployment workflows. My projects range from agent-security tooling and document assistants to image-analysis applications, sensor-based recognition, and Raspberry Pi monitoring.
 
 Alongside MLOps and cloud engineering, I’m interested in running LLMs locally, Stable Diffusion and diffusion-based image generation, and GPU-accelerated inference. I want to explore model optimization and efficient inference on Linux-based and edge AI systems further. I welcome engineering roles, freelance work, and technical collaborations.
 
@@ -92,16 +92,27 @@ An image-analysis application combining AI agents with metadata and image-proces
 
 [Code](https://github.com/JaleedAhmad/ai-image-forensics-app) · [Live demo](https://ai-image-forensics-app.vercel.app/)
 
+### AgentBreak
+
+Workflow-level security scanner for multi-agent AI systems. Models tool graphs, finds paths from untrusted input to sensitive actions, and produces mock or model-backed simulation traces.
+
+- Supports LangGraph, CrewAI, and legacy AutoGen workflows via schemas or framework parsers.
+- CLI and GitHub Action publish HTML, JSONL, and compliance-oriented Markdown findings.
+
+**Technologies:** Python, LangGraph, CrewAI, Security
+
+[Code](https://github.com/JaleedAhmad/Agentbreak) · [Launch write-up](https://dev.to/jaleedahmad/-i-built-a-tool-that-found-my-langgraph-email-agent-could-be-hijacked-to-forward-the-entire-inbox-3ik7)
+
 ### Sentinel
 
-An experimental multi-agent red-teaming framework for examining prompt injection and tool misuse in a controlled target-agent environment.
+Experimental multi-agent red-teaming pipeline for prompt injection and tool-misuse evaluation against a target agent with MCP tools.
 
 - Coordinates attacker, target, and judge agents, recording attempted attacks and tool calls.
-- Includes configuration comparisons, an event-streaming dashboard, HTML reports, and Cloud Run deployment configuration.
+- Includes configuration comparisons, an SSE dashboard you can run locally, and HTML security reports.
 
 **Technologies:** Python, Google ADK, FastMCP, FastAPI
 
-[Code](https://github.com/JaleedAhmad/Sentinel)
+[Code](https://github.com/JaleedAhmad/sentinel) · [Kaggle notebook](https://www.kaggle.com/code/jaleedahmad02/sentinel)
 
 ### AI Study Notes Agent
 
@@ -113,17 +124,6 @@ A document-based study assistant that generates notes and study materials, retri
 **Technologies:** Python, Streamlit, LangChain, ChromaDB, Supabase
 
 [Code](https://github.com/JaleedAhmad/ai-study-notes-agent) · [Live demo](https://jaleed02-ai-notes-agent.hf.space/)
-
-### ASL Recognition using Accelerometers and Deep Learning
-
-A sensor-based recognition system developed as my Electrical Engineering final-year project, connecting motion-data processing with deep learning.
-
-- Five MPU6050 sensors, one per finger, provide data for processing and feature extraction.
-- CNN-based recognition uses transformed sensor data; LSTM approaches were explored for comparison.
-
-**Technologies:** Python, PyTorch, MPU6050, CNN, LSTM exploration
-
-The project uses transformed finger-motion sensor data for CNN-based recognition, with LSTMs explored for comparison. Jetson Nano was identified as the edge deployment target.
 
 ### Weather & Chat Dashboard
 
@@ -149,13 +149,11 @@ A hackathon prototype for processing urban-disruption reports and demonstrating 
 
 ## More Projects
 
-### AgentBreak
+### ASL Recognition
 
-Examines potential prompt-injection paths through agent tool graphs, with mock and LLM-simulated execution traces for review.
+Final-year Electrical Engineering project using five MPU6050 finger sensors, CNN-based gesture recognition, and LSTM comparisons for edge deployment.
 
-**Technologies:** Python, LangGraph, Security
-
-[Code](https://github.com/JaleedAhmad/Agentbreak)
+**Technologies:** Python, PyTorch, MPU6050, CNN
 
 ### Fundus Vessel Segmentation
 
@@ -252,4 +250,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000` in a browser.
 
-Project images are sourced from their respective repositories. See [image sources](assets/projects/sources.json) for source URLs and capture notes. Neural Forensics shows the older V6 interface; Weather uses an architecture diagram. Sentinel is a local capture of the idle dashboard. TrafficGuard uses the system architecture diagram rendered from its repository Mermaid source; it documents the design rather than proving a live deployment. ASL retains a technical placeholder because no authentic project image is available in the accessible materials.
+Project images are sourced from their respective repositories. See [image sources](assets/projects/sources.json) for source URLs and capture notes. Neural Forensics shows the older V6 interface; Weather uses an architecture diagram. Sentinel is a local capture of the idle dashboard. TrafficGuard uses the system architecture diagram rendered from its repository Mermaid source; it documents the design rather than proving a live deployment. AgentBreak uses an icon placeholder because the project is CLI-first.
