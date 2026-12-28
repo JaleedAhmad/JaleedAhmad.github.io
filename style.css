@@ -213,12 +213,12 @@ nav .container { display: flex; justify-content: space-between; align-items: cen
     display: inline-block; min-width: 4.4rem;
     color: var(--lamp); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem;
 }
-.profile-img-container { position: relative; width: min(280px, calc(100% - 20px)); aspect-ratio: 4 / 5; margin: 0 auto; }
+.profile-img-container { position: relative; width: min(280px, calc(100% - 20px)); margin: 0 auto; }
 .profile-img-wrapper {
-    width: 100%; height: 100%; border-radius: 16px; overflow: hidden;
+    width: 100%; border-radius: 16px; overflow: hidden;
     position: relative; z-index: 1; border: 1px solid var(--line-strong);
 }
-.profile-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.profile-img-wrapper img { display: block; width: 100%; height: auto; }
 .profile-img-container::after {
     content: ''; position: absolute; top: 14px; left: 14px; width: 100%; height: 100%;
     border: 1px solid var(--lamp); border-radius: 16px; z-index: 0;
@@ -274,7 +274,8 @@ footer p { color: var(--mute); font-size: 0.85rem; }
 .experience-company, .section-intro, .contact-intro, .contact-location, .education-card p { color: var(--mute); }
 .experience-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.45rem; }
 .experience-heading span { flex-shrink: 0; color: var(--lamp); font-size: 0.8rem; }
-.experience-company { margin-bottom: 0.9rem; }
+.experience-company { margin-bottom: 0.55rem; }
+.experience-summary { color: var(--mute); margin: 0; }
 .experience-company a { color: inherit; text-underline-offset: 3px; }
 .experience-list { display: grid; gap: 0; }
 .experience-item {
