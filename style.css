@@ -308,7 +308,62 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
 .skip-link:focus { transform: translateY(0); }
 .scroll-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
 .scroll-reveal.is-visible { opacity: 1; transform: none; }
-.section-intro { max-width: 740px; margin: -0.4rem 0 1.6rem; }
+.section-intro { max-width: 740px; margin: -0.4rem 0 1.35rem; }
+.section-intro-muted { color: var(--mute); font-size: 0.95rem; }
+
+.case-files-section .section-header { margin-bottom: 1.2rem; }
+.featured-grid { gap: 1rem; }
+.case-file {
+    border-color: rgba(232, 168, 74, 0.32);
+    box-shadow: inset 0 0 0 1px rgba(232, 168, 74, 0.06);
+}
+.case-index {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.55rem;
+    margin: 1rem 1.25rem 0.35rem; font-size: 0.72rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--mute);
+}
+.case-index span {
+    color: var(--lamp); font-family: 'IBM Plex Mono', monospace; font-weight: 500;
+}
+.case-file .project-heading h3 { margin-top: 0; }
+.project-detail-line {
+    margin: 0 1.25rem 0.85rem; color: var(--mute); font-size: 0.92rem;
+}
+.project-detail-line + .tags { margin-top: 0; }
+.case-file .project-overview { margin-block: 0.35rem 0.55rem; color: var(--paper); font-size: 0.96rem; }
+.case-file .project-overview strong { color: var(--lamp); font-weight: 600; }
+.case-file .project-overview code {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.86em; color: var(--shirt);
+}
+
+.side-bench-section {
+    padding-top: clamp(2.4rem, 4vw, 3.6rem);
+    background: linear-gradient(180deg, transparent, rgba(10, 14, 19, 0.55));
+}
+.side-bench-section .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); color: var(--mute); }
+.compact-card {
+    background: rgba(15, 20, 28, 0.72);
+    border-color: rgba(232, 168, 74, 0.1);
+    padding: 1.1rem 1.15rem;
+}
+.compact-card:hover { border-color: rgba(232, 168, 74, 0.28); transform: translateY(-2px); }
+.compact-card h3 { font-size: 1.2rem; margin-bottom: 0.45rem; color: var(--paper); }
+.compact-card .project-overview { font-size: 0.9rem; margin-bottom: 0.75rem; }
+
+.credentials-compact {
+    padding: 1.2rem 1.15rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--lamp);
+    background: var(--glass-bg);
+    max-width: 720px;
+}
+.credentials-compact .credential-list { list-style: none; color: var(--mute); }
+.credentials-compact .credential-list li {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 0.45rem 0; border-bottom: 1px solid rgba(232, 168, 74, 0.08);
+}
+.credentials-compact .credential-list li:last-child { border-bottom: 0; }
+.credential-note { margin-top: 0.85rem; color: var(--mute); font-size: 0.9rem; }
 
 .project-visual {
     margin: 0; overflow: hidden; background: #0a0e13;
@@ -334,10 +389,11 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
 }
 .featured-grid .project-visual {
     grid-column: 1;
-    grid-row: 1 / span 5;
+    grid-row: 1 / span 6;
 }
 .featured-grid .project-heading,
 .featured-grid .project-overview,
+.featured-grid .project-detail-line,
 .featured-grid .project-details-list,
 .featured-grid .tags,
 .featured-grid .project-actions {
@@ -348,6 +404,7 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
 .featured-grid .project-details-list,
 .featured-grid .tags,
 .featured-grid .project-actions { margin-inline: 1.25rem; }
+.featured-grid .case-index { margin-inline: 1.25rem; margin-top: 1rem; }
 .project-card .project-type {
     font-size: 0.7rem; color: var(--lamp); margin: 1.15rem 1.25rem 0.35rem;
     letter-spacing: 0.08em; text-transform: uppercase;
@@ -389,9 +446,11 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
     .featured-grid .project-visual,
     .featured-grid .project-heading,
     .featured-grid .project-overview,
+    .featured-grid .project-detail-line,
     .featured-grid .project-details-list,
     .featured-grid .tags,
     .featured-grid .project-actions { grid-column: 1; grid-row: auto; }
+    .featured-grid .case-index { margin-top: 0.75rem; }
     .hero { padding-top: 6.4rem; min-height: auto; }
     .hero-visual { order: 0; }
     .hero-portrait { grid-template-columns: 96px auto; justify-content: center; }
@@ -436,4 +495,5 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
     .reveal, .scroll-reveal { opacity: 1; transform: none; }
     .scope-trace { stroke-dashoffset: 0; }
     .project-card:hover, .btn-primary:hover { transform: none; }
+    #scope-canvas { display: none; }
 }
